@@ -1,7 +1,7 @@
 from flask import Flask, render_template, redirect, url_for, request
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
-from app.models import db, User, Customer, Package, Company, PackageLog
+from models import db, User, Customer, Package, Company, PackageLog
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "CHANGE_THIS_SECRET"
