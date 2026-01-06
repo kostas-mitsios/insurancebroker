@@ -1,9 +1,29 @@
-<h3>Log package for {{ customer.full_name }}</h3>
-<form method="post">
-  <select name="package_id">
-    {% for p in packages %}
-      <option value="{{ p.id }}">{{ p.package_name }} - {{ p.price }}</option>
-    {% endfor %}
-  </select>
-  <button>Log</button>
-</form>
+{% extends "base.html" %}
+{% block title %}Log Package{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('customers') }}" class="back-btn">← Back to Customers</a>
+
+<h1>Log Package</h1>
+
+<div class="form-card">
+    <p><strong>Customer:</strong> {{ customer.full_name }}</p>
+
+    <form method="post">
+        <div class="form-group">
+            <label>Package</label>
+            <select name="package_id" required>
+                {% for p in packages %}
+                    <option value="{{ p.id }}">
+                        {{ p.package_name }} – {{ p.company.company }} (€{{ p.price }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn-primary">Log Package</button>
+    </form>
+</div>
+
+{% endblock %}

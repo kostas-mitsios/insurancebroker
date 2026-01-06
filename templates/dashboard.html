@@ -1,3 +1,58 @@
-<a href="/customers">Customers</a>
-<a href="/packages">Packages</a>
-<a href="/logout">Logout</a>
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<!-- ACTION CARDS -->
+<div class="cards">
+
+    <a class="card" href="{{ url_for('customers') }}">
+        <div class="card-icon">👤</div>
+        <h3>Customers</h3>
+        <p>View and manage customers</p>
+    </a>
+
+    <a class="card" href="{{ url_for('packages') }}">
+        <div class="card-icon">📦</div>
+        <h3>Packages</h3>
+        <p>Manage insurance packages</p>
+    </a>
+
+    <a class="card" href="{{ url_for('customers') }}">
+        <div class="card-icon">🧾</div>
+        <h3>Log Package</h3>
+        <p>Register new package sales</p>
+    </a>
+
+    <a class="card" href="{{ url_for('companies') }}">
+        <div class="card-icon">🏢</div>
+        <h3>Companies</h3>
+        <p>Manage insurance companies</p>
+    </a>
+
+
+</div>
+
+<!-- STATS -->
+<div class="stats">
+
+    <div class="stat-box">
+        <h4>Total Customers</h4>
+        <span class="stat-number">{{ total_customers }}</span>
+    </div>
+
+    <div class="stat-box">
+        <h4>Active Packages</h4>
+        <span class="stat-number">{{ active_packages }}</span>
+    </div>
+
+    <div class="stat-box">
+        <h4>Pending Payments</h4>
+            <a href="{{ url_for('pending_payments') }}" class="stat-number">
+                {{ pending_payments }}
+            </a>
+    </div>
+
+</div>
+{% endblock %}

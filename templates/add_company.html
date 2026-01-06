@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Add Company{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('companies') }}" class="back-btn">← Back to Companies</a>
+
+<h1>Add Company</h1>
+
+<div class="form-card">
+    <form method="post">
+
+        <div class="form-group">
+            <label>Company Name</label>
+            <input name="name" required>
+        </div>
+
+        <button class="btn-primary">Add Company</button>
+
+    </form>
+</div>
+
+{% endblock %}

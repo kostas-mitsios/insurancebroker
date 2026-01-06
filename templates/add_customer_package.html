@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Assign Package{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('customers') }}" class="back-btn">← Back</a>
+
+<h1>Assign Package to {{ customer.full_name }}</h1>
+
+<form method="get">
+    <label>
+        <input type="checkbox"
+               name="show_inactive"
+               value="true"
+               onchange="this.form.submit()"
+               {% if show_inactive %}checked{% endif %}>
+        Show inactive packages
+    </label>
+</form>
+
+<div class="form-card">
+<form method="post">
+
+    <div class="form-group">
+        <label>Package</label>
+        <select name="package_id" required>
+            {% for p in packages %}
+                <option value="{{ p.id }}">
+                    {{ p.package_name }} – {{ p.company.name }}
+                    {% if not p.active %}(Inactive){% endif %}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Start Date</label>
+        <input type="date" name="start_date" required>
+    </div>
+
+    <div class="form-group">
+        <label>End Date</label>
+        <input type="date" name="end_date" required>
+    </div>
+
+    <div class="form-group">
+        <label>Price (€)</label>
+        <input type="number" step="0.01" name="price" required>
+    </div>
+
+    <div class="form-group">
+        <label>Payment Status</label>
+            <select name="payment_status" onchange="togglePaymentDate(this.value)">
+                <option value="Payment Pending">Payment Pending</option>
+                <option value="Paid">Paid</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Refunded">Refunded</option>
+                <option value="Partially Paid">Partially Paid</option>
+            </select>
+    </div>
+
+
+    <div class="form-group">
+        <label>Payment Date (only if Paid)</label>
+        <input type="date" name="payment_date" id="payment_date" disabled>
+    </div>
+
+    <button class="btn-primary">Save</button>
+
+</form>
+</div>
+<script>
+    function togglePaymentDate(status) {
+        const field = document.getElementById("payment_date");
+
+        if (status === "Paid") {
+            field.disabled = false;
+        } else {
+            field.value = "";
+            field.disabled = true;
+        }
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        togglePaymentDate(
+            document.querySelector('select[name="payment_status"]').value
+        );
+    });
+</script>
+
+{% endblock %}

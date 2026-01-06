@@ -1,6 +1,40 @@
-<a href="/packages/add">Add Package</a>
-<ul>
-{% for p in packages %}
-  <li>{{ p.package_name }} - {{ p.company.company }} - {{ p.price }}</li>
-{% endfor %}
-</ul>
+{% extends "base.html" %}
+{% block title %}Packages{% endblock %}
+
+{% block content %}
+
+<div class="page-header spaced">
+    <h1>Packages</h1>
+    <a href="{{ url_for('add_package') }}" class="btn-primary">+ Add Package</a>
+</div>
+
+<div class="table-card">
+<table>
+    <thead>
+        <tr>
+            <th>Package</th>
+            <th>Company</th>
+            <th>Default Price</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in packages %}
+        <tr class="{% if not p.active %}inactive-row{% endif %}">
+            <td>{{ p.package_name }}</td>
+            <td>{{ p.company.name }}</td>
+            <td>€{{ "%.2f"|format(p.default_price) }}</td>
+            <td>
+                {% if p.active %}
+                    <span class="badge active">Active</span>
+                {% else %}
+                    <span class="badge inactive">Inactive</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

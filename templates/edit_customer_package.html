@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Edit Payment{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('customer_detail', customer_id=cp.customer_id) }}"
+   class="back-btn">← Back</a>
+
+<h1>Edit Payment Status</h1>
+
+<div class="form-card">
+<form method="post">
+
+    <p><strong>Package:</strong> {{ cp.package.package_name }}</p>
+    <p>
+        <strong>Period:</strong>
+        {{ cp.start_date.strftime("%d/%m/%Y") }} →
+        {{ cp.end_date.strftime("%d/%m/%Y") }}
+    </p>
+
+    <div class="form-group">
+        <label>Payment Status</label>
+        <select name="payment_status" onchange="togglePaymentDate(this.value)">
+            {% for s in [
+                "Payment Pending", "Paid", "Cancelled",
+                "Refunded", "Partially Paid"
+            ] %}
+                <option value="{{ s }}"
+                    {% if cp.payment_status == s %}selected{% endif %}>
+                    {{ s }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Payment Date</label>
+        <input type="date"
+               name="payment_date"
+               id="payment_date"
+               value="{{ cp.payment_date }}"
+        >
+    </div>
+
+    <button class="btn-primary">Save</button>
+
+</form>
+</div>
+
+<script>
+function togglePaymentDate(status) {
+    const field = document.getElementById("payment_date");
+    if (status === "Paid") {
+        field.disabled = false;
+    } else {
+        field.value = "";
+        field.disabled = true;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    togglePaymentDate("{{ cp.payment_status }}");
+});
+</script>
+
+{% endblock %}

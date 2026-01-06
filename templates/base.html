@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Insurance Broker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">
+        <div class="logo-placeholder">LOGO</div>
+        <span>Insurance Broker</span>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('customers') }}">Customers</a>
+        <a href="{{ url_for('packages') }}">Packages</a>
+        <a href="{{ url_for('companies') }}">Companies</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>Internal Management System</p>
+    <p>Developed by <strong>Mitsios</strong> © 2026</p>
+</footer>
+
+</body>
+</html>

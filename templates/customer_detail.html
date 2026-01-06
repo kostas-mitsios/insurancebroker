@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Customer Details{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('customers') }}" class="back-btn">← Back to Customers</a>
+
+<div class="page-header spaced">
+    <h1>{{ customer.full_name }}</h1>
+
+    <a href="{{ url_for('edit_customer', customer_id=customer.id) }}"
+       class="btn-primary">
+        Edit Customer
+    </a>
+</div>
+
+<p>
+    <strong>Email:</strong> {{ customer.email or "—" }} <br>
+    <strong>Phone:</strong> {{ customer.phone1 or "—" }}
+</p>
+
+<h2>Assigned Packages</h2>
+
+<div class="table-card">
+<table>
+    <thead>
+        <tr>
+            <th>Package</th>
+            <th>Period</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Payment Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in packages %}
+        <tr>
+            <td>{{ p.package.package_name }}</td>
+            <td>
+                {{ p.start_date.strftime("%d/%m/%Y") }} →
+                {{ p.end_date.strftime("%d/%m/%Y") }}
+            </td>
+            <td>€{{ "%.2f"|format(p.price_at_purchase) }}</td>
+            <td>{{ p.payment_status }}</td>
+            <td>
+                {% if p.payment_date %}
+                    {{ p.payment_date.strftime("%d/%m/%Y") }}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td class="actions">
+                <a href="{{ url_for('edit_customer_package', cp_id=p.id) }}">
+                    Edit Payment
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

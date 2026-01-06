@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Edit Customer{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('customer_detail', customer_id=customer.id) }}"
+   class="back-btn">← Back</a>
+
+<h1>Edit Customer</h1>
+
+<div class="form-card">
+<form method="post">
+
+    <div class="form-group">
+        <label>Full Name</label>
+        <input name="full_name" value="{{ customer.full_name }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input name="email" value="{{ customer.email or '' }}">
+    </div>
+
+    <div class="form-group">
+        <label>Phone 1</label>
+        <input name="phone1" value="{{ customer.phone1 or '' }}">
+    </div>
+
+    <div class="form-group">
+        <label>Phone 2</label>
+        <input name="phone2" value="{{ customer.phone2 or '' }}">
+    </div>
+
+    <button class="btn-primary">Save Changes</button>
+
+</form>
+</div>
+
+{% endblock %}
