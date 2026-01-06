@@ -1,0 +1,9 @@
+<h3>Log package for {{ customer.full_name }}</h3>
+<form method="post">
+  <select name="package_id">
+    {% for p in packages %}
+      <option value="{{ p.id }}">{{ p.package_name }} - {{ p.price }}</option>
+    {% endfor %}
+  </select>
+  <button>Log</button>
+</form>

@@ -1,0 +1,6 @@
+<a href="/packages/add">Add Package</a>
+<ul>
+{% for p in packages %}
+  <li>{{ p.package_name }} - {{ p.company.company }} - {{ p.price }}</li>
+{% endfor %}
+</ul>

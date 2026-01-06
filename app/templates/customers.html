@@ -1,0 +1,10 @@
+<h2>Customers</h2>
+<a href="/customers/add">Add</a>
+<ul>
+{% for c in customers %}
+  <li>
+    {{ c.full_name }} ({{ c.packages_bought }})
+    <a href="/log-package/{{ c.id }}">Log Package</a>
+  </li>
+{% endfor %}
+</ul>
